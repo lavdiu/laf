@@ -72,6 +72,7 @@ The [changelog](../CHANGELOG.md) lists what changed on the branch.
 
 ## Other material in the repository
 
+- [`UI_UX_IMPROVEMENTS.md`](UI_UX_IMPROVEMENTS.md): Modernization roadmap and architectural blueprint for UI components, forms, tables, pages, and navigation
 - [`../CLAUDE.md`](../CLAUDE.md): a dense API summary (the reference these docs expand on)
 - [`../sample_files/`](../sample_files/): bootstrap + settings templates, the grid demo, the autocomplete and
   many-to-many demo
