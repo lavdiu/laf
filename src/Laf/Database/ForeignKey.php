@@ -144,15 +144,11 @@ class ForeignKey
         $id = trim($id??'');
         if ($id == '' || is_null($id))
             return true;
-        $db = Db::getInstance();
-        $stmt = $db->query("SELECT 1 AS value_found FROM {$this->getReferencingTable()} WHERE {$this->getReferencingField()}=" . ((int)$id));
-        $result = $stmt->fetchObject();
-        if ($result->value_found == 1) {
-            return true;
-        } else {
-            return false;
-        }
-
+        # bind as string: casting to int turned varchar keys into 0, which matches every non-numeric key (full scan)
+        $stmt = Db::getInstance()->prepare("SELECT 1 AS value_found FROM {$this->getReferencingTable()} WHERE {$this->getReferencingField()} = :id LIMIT 1");
+        $stmt->bindValue(':id', $id, \PDO::PARAM_STR);
+        $stmt->execute();
+        return $stmt->fetchColumn() !== false;
     }
 
 }
